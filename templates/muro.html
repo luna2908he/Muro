@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+  <meta charset="UTF-8">
+  <title>Muro del Grupo</title>
+  <link rel="stylesheet" href="{% static 'muro.css' %}">
+</head>
+<body>
+  <h1>Muro del Grupo</h1>
+  <p>Recados de la clase</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="autor" maxlength="40" placeholder="Tu nombre (opcional)">
+    <input type="text" name="texto" maxlength="140" placeholder="Escribe un recado..." required>
+    <button type="submit">Publicar recado</button>
+  </form>
+
+  <ul>
+    {% for recado in recados %}
+      <li><b>{{ recado.autor }}:</b> {{ recado.texto }}</li>
+    {% empty %}
+      <li>Todavía no hay recados publicados.</li>
+    {% endfor %}
+  </ul>
+
+  <script src="{% static 'muro.js' %}"></script>
+</body>
+</html>
